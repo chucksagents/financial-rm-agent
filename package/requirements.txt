@@ -1,0 +1,5 @@
+langgraph
+langchain
+ibm-watsonx-orchestrate-sdk==2.14.0
+python-dotenv
+langfuse

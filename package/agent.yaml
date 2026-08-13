@@ -1,0 +1,17 @@
+spec_version: v1
+kind: agent
+name: Financial RM Agent (Custom)
+
+description: >
+  A stateful financial-services assistant that helps
+  relationship managers retrieve customer information
+  and prepare for customer interactions.
+
+framework: langgraph
+
+deployment:
+  code_bundle:
+    entrypoint: "agent.graph:create_agent"
+
+checkpointer:
+  type: memory

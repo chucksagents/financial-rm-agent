@@ -1,0 +1,26 @@
+[
+  {
+    "customer_id": "C001",
+    "name": "Sarah Chen",
+    "age": 34,
+    "occupation": "Product Manager",
+    "risk_profile": "moderate",
+    "liquid_assets": 125000,
+    "goals": [
+      "Purchase a home within 18 months",
+      "Maintain an emergency fund"
+    ]
+  },
+  {
+    "customer_id": "C002",
+    "name": "Michael Rodriguez",
+    "age": 48,
+    "occupation": "Attorney",
+    "risk_profile": "aggressive",
+    "liquid_assets": 310000,
+    "goals": [
+      "Retire by age 60",
+      "Increase long-term investment growth"
+    ]
+  }
+]
