@@ -16,8 +16,7 @@ from dotenv import load_dotenv
 from langfuse import get_client
 from langfuse.langchain import CallbackHandler
 
-# Reads package/.env into this process's environment (LANGFUSE_SECRET_KEY,
-# LANGFUSE_PUBLIC_KEY, LANGFUSE_BASE_URL). Must run before get_client()/
+# Reads package/.env into this process's environment. Must run before get_client()/
 # CallbackHandler() below, since both read those values from os.environ
 # at construction time, not lazily.
 load_dotenv()
@@ -32,11 +31,6 @@ tools = [get_customer_profile, recall_customer_notes]
 
 def create_agent(config: RunnableConfig):
 
-    # TEMPORARY DIAGNOSTIC: Langfuse wiring disabled to isolate whether its
-    # network calls (to us.cloud.langfuse.com, an external public host —
-    # unlike ChatWxO/MemoryClient, which stay on Orchestrate's own internal
-    # gateway) are what's hanging inside this sandboxed runtime. Re-enable
-    # once confirmed either way.
     # langfuse = get_client()
     # langfuse_handler = CallbackHandler()
 
@@ -56,10 +50,7 @@ def create_agent(config: RunnableConfig):
     )
 
     def agent_node(state: AgentState, config: RunnableConfig):
-        # Unchanged: from_runnable_config only ever reads
-        # configurable.execution_context off whatever config it's given —
-        # it has no use for "callbacks", so this stays the plain incoming
-        # config, not a merged one.
+        
         llm = ChatWxO.from_runnable_config(
             config=config,
             model="groq/openai/gpt-oss-120b"
@@ -67,8 +58,6 @@ def create_agent(config: RunnableConfig):
 
         llm_with_tools = llm.bind_tools(tools)
 
-        # TEMPORARY DIAGNOSTIC: back to plain config, no callbacks merge,
-        # while Langfuse is disabled above.
         response = llm_with_tools.invoke(
             [system_message] + state["messages"]
         )
@@ -102,8 +91,6 @@ def create_agent(config: RunnableConfig):
                 infer=True
             )
 
-        # TEMPORARY DIAGNOSTIC: langfuse.flush() disabled along with the
-        # rest of the Langfuse wiring above.
         # langfuse.flush()
 
         return {"messages": []}
